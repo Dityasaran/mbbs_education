@@ -24,12 +24,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 from livekit import agents, rtc
 from livekit.agents import Agent, AgentSession, RoomInputOptions, WorkerOptions, cli
-from livekit.plugins import anthropic, cartesia, deepgram, silero
+from livekit.plugins import cartesia, deepgram, silero
+from livekit.plugins.google import LLM as GoogleLLM
 
 # Load .env.local first (project convention), .env as fallback.
+# override=True ensures subprocess inherits the .env.local values even if
+# the parent process already had empty strings set for these keys.
 _BACKEND = Path(__file__).resolve().parent
-load_dotenv(_BACKEND / ".env.local")
-load_dotenv(_BACKEND / ".env")
+load_dotenv(_BACKEND / ".env.local", override=True)
+load_dotenv(_BACKEND / ".env", override=True)
+
+# livekit-plugins-google reads GOOGLE_API_KEY, not GEMINI_API_KEY.
+# Bridge the two so either name works.
+if not os.environ.get("GOOGLE_API_KEY") and os.environ.get("GEMINI_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = os.environ["GEMINI_API_KEY"]
 
 logger = logging.getLogger("medkit.voice-agent")
 logger.setLevel(logging.INFO)
@@ -99,7 +107,7 @@ async def entrypoint(ctx: agents.JobContext):
 
     session = AgentSession(
         stt=deepgram.STT(model="nova-3", language="en"),
-        llm=anthropic.LLM(model="claude-haiku-4-5-20251001", temperature=0.8),
+        llm=GoogleLLM(model="gemini-2.5-flash"),
         tts=cartesia.TTS(model="sonic-2", voice=voice_id),
         vad=silero.VAD.load(),
     )

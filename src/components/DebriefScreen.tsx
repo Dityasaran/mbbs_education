@@ -9,6 +9,7 @@ import { useAttendingDebrief } from '../agents/useAttendingDebrief';
 import { buildDebriefRequest, summariseRequest } from '../agents/debriefRequest';
 import { saveEvalHistory, getEvalHistory, type EvalHistoryEntry } from '../data/evalHistory';
 import { POLYCLINIC_DIAGNOSIS_LABELS } from '../data/polyclinicPatients';
+import { recordPatientSession } from './ProfileScreen';
 import type {
   CaseEvaluationInput,
   CriterionResult,
@@ -531,6 +532,10 @@ export function DebriefScreen() {
       evaluation,
       patientSnapshot: patient,
     });
+    // Also update the medkit_stats patient-count tracker
+    const clinicType = c.id.startsWith('er-') || c.id.startsWith('mi-') || c.id.startsWith('appy-') ||
+      c.id.startsWith('anaph-') || c.id.startsWith('stroke-') ? 'er' : 'polyclinic';
+    recordPatientSession(c.id, clinicType);
   }, [evaluation, patient, c, reviewed]);
 
   // Clear review mode when the user navigates away from this screen.

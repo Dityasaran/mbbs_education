@@ -3,7 +3,7 @@ import type { PatientCase } from '../game/types';
 export const PATIENT_CASES: PatientCase[] = [
   {
     id: 'mi-001',
-    name: 'Ronald Smith',
+    name: 'Vikram Rao',
     age: 62,
     gender: 'M',
     severity: 'critical',
@@ -17,7 +17,7 @@ export const PATIENT_CASES: PatientCase[] = [
       { id: 'sweating', question: 'Any sweating or nausea?', answer: 'Drenched in sweat. Feel sick to my stomach.', relevant: true },
       { id: 'history', question: 'Any medical history?', answer: 'High blood pressure, high cholesterol. Father had a heart attack at 58.', relevant: true },
       { id: 'travel', question: 'Any recent travel?', answer: 'No, I\'ve been home all week.', relevant: false },
-      { id: 'diet', question: 'What have you eaten today?', answer: 'Just coffee and toast this morning.', relevant: false },
+      { id: 'diet', question: 'What have you eaten today?', answer: 'Just chai and idli this morning.', relevant: false },
     ],
     testResults: [
       { testId: 'ecg', result: 'ST-elevation in leads II, III, aVF. Reciprocal depression in I and aVL.', abnormal: true },
@@ -33,7 +33,7 @@ export const PATIENT_CASES: PatientCase[] = [
   },
   {
     id: 'appy-002',
-    name: 'Donna Johnson',
+    name: 'Diya Gupta',
     age: 19,
     gender: 'F',
     severity: 'urgent',
@@ -63,7 +63,7 @@ export const PATIENT_CASES: PatientCase[] = [
   },
   {
     id: 'asthma-003',
-    name: 'Timothy Williams',
+    name: 'Mohammed Iqbal',
     age: 28,
     gender: 'M',
     severity: 'urgent',
@@ -71,12 +71,12 @@ export const PATIENT_CASES: PatientCase[] = [
     chiefComplaint: 'I can\'t breathe. My chest is tight and I\'m wheezing. My inhaler isn\'t working.',
     vitals: { hr: 118, bp: '138/82', spo2: 91, temp: 37.0, rr: 28 },
     anamnesis: [
-      { id: 'history', question: 'Any history of asthma?', answer: 'Yes, since childhood. I use an albuterol inhaler.', relevant: true },
-      { id: 'trigger', question: 'What triggered this?', answer: 'I was cleaning out a dusty basement.', relevant: true },
+      { id: 'history', question: 'Any history of asthma?', answer: 'Yes, since childhood. I use a salbutamol inhaler.', relevant: true },
+      { id: 'trigger', question: 'What triggered this?', answer: 'I was cleaning out a dusty storeroom.', relevant: true },
       { id: 'inhaler', question: 'How many puffs of your inhaler?', answer: 'About 10 in the last hour. Not helping.', relevant: true },
       { id: 'fever', question: 'Any fever?', answer: 'No.', relevant: true },
       { id: 'chest-pain', question: 'Any chest pain?', answer: 'Just tightness. Not sharp.', relevant: true },
-      { id: 'diet', question: 'What did you eat today?', answer: 'Sandwich for lunch.', relevant: false },
+      { id: 'diet', question: 'What did you eat today?', answer: 'Rice and dal for lunch.', relevant: false },
     ],
     testResults: [
       { testId: 'peak-flow', result: 'Peak flow 180 L/min (personal best 480). 38% of baseline.', abnormal: true },
@@ -92,7 +92,7 @@ export const PATIENT_CASES: PatientCase[] = [
   },
   {
     id: 'anaph-004',
-    name: 'Michelle Brown',
+    name: 'Kavitha Nair',
     age: 34,
     gender: 'F',
     severity: 'critical',
@@ -119,7 +119,7 @@ export const PATIENT_CASES: PatientCase[] = [
   },
   {
     id: 'stroke-005',
-    name: 'Jason Jones',
+    name: 'Ramesh Babu',
     age: 71,
     gender: 'M',
     severity: 'critical',
@@ -148,7 +148,7 @@ export const PATIENT_CASES: PatientCase[] = [
   },
   {
     id: 'uti-006',
-    name: 'Carol Garcia',
+    name: 'Sunita Singh',
     age: 45,
     gender: 'F',
     severity: 'stable',

@@ -7,6 +7,7 @@ export type Screen =
   | 'splash'
   | 'onboarding'
   | 'home'
+  | 'profile'
   | 'mode'
   | 'gpRoom'
   | 'library'

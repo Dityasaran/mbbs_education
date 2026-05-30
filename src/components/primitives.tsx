@@ -290,7 +290,8 @@ const LABEL_TO_SCREEN: Record<string, Screen> = {
   Encounter: 'encounter',
   Wrap: 'endConfirm',
   Debrief: 'debrief',
-  Profile: 'home',
+  Home: 'home',
+  Profile: 'profile',
   History: 'history',
 };
 
@@ -349,9 +350,14 @@ export function TopBar({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '14px 22px',
-        borderBottom: '3px solid var(--line)',
-        background: 'white',
+        padding: '0 24px',
+        height: 56,
+        borderBottom: '1px solid var(--border)',
+        background: 'var(--surface)',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 100,
       }}
     >
       <span
@@ -360,33 +366,38 @@ export function TopBar({
         title="Back to start"
         style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}
       >
-        <Wordmark size={28} />
+        <Wordmark size={22} />
       </span>
       <Breadcrumb steps={steps} here={here} />
       {showProfile ? (
         <div
           className="tap"
-          onClick={() => store.setScreen('home')}
-          title="Open profile"
-          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          onClick={() => store.setScreen('profile')}
+          title="Profile &amp; Stats"
+          style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
         >
-          <span style={{ fontWeight: 700, fontSize: 13, color: 'var(--ink-2)' }}>Bedirhan</span>
+          <span style={{
+            fontWeight: 600,
+            fontSize: 13,
+            color: 'var(--text-2)',
+            letterSpacing: '-0.01em',
+          }}>Dr. Profile</span>
           <div
             style={{
-              width: 36,
-              height: 36,
+              width: 32,
+              height: 32,
               borderRadius: '50%',
-              background: 'var(--mint)',
-              border: '3px solid var(--line)',
-              boxShadow: '0 2px 0 var(--line)',
+              background: 'var(--primary)',
+              border: '2px solid var(--border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontWeight: 900,
-              fontSize: 14,
+              fontWeight: 700,
+              fontSize: 13,
+              color: 'white',
             }}
           >
-            B
+            D
           </div>
         </div>
       ) : (
@@ -408,37 +419,31 @@ export function Wordmark({ size = 36, dark = false }: WordmarkProps) {
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 8,
-        fontFamily: 'Nunito',
-        fontWeight: 900,
+        gap: 6,
+        fontFamily: "'Inter', system-ui, sans-serif",
+        fontWeight: 800,
         fontSize: size,
-        color: dark ? 'white' : 'var(--ink)',
-        letterSpacing: '-0.02em',
+        color: dark ? 'white' : 'var(--primary)',
+        letterSpacing: '-0.03em',
       }}
     >
       <span style={{ position: 'relative', display: 'inline-block' }}>
-        med
-        <span
-          style={{
-            color: 'var(--peach-deep)',
-            textShadow: dark ? 'none' : '0 2px 0 var(--line)',
-            WebkitTextStroke: dark ? '0' : '2px var(--line)',
-            paintOrder: 'stroke fill',
-          }}
-        >
-          kit
-        </span>
+        <span style={{ color: 'var(--secondary)' }}>med</span>
+        <span style={{ color: 'var(--accent)' }}>kit</span>
         <span
           style={{
             position: 'absolute',
-            right: -size * 0.42,
+            right: -size * 0.38,
             top: size * 0.05,
-            width: size * 0.34,
-            height: size * 0.34,
+            width: size * 0.28,
+            height: size * 0.28,
             display: 'inline-block',
           }}
         >
-          <Doodle kind="cross" size={size * 0.34} color="#F47A92" />
+          <svg width={size * 0.28} height={size * 0.28} viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="2" width="6" height="20" rx="2" fill="var(--danger)" />
+            <rect x="2" y="9" width="20" height="6" rx="2" fill="var(--danger)" />
+          </svg>
         </span>
       </span>
     </div>

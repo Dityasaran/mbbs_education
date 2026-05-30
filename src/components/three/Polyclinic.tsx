@@ -63,27 +63,27 @@ const PALETTE = {
   skin: '#e4b896',
   sheet: '#f5f1e8',
   hair: '#3a2a1f',
-  scrubsDoc: '#5e8ba3',
-  patientTop: '#b8a890',
-  patientPants: '#4a4035',
-  floor: '#d0a878',
-  floorPlank: '#c19565',
-  floorSeam: '#6a4a32',
-  wall: '#f4ecd8',
-  wallLow: '#d4b28a',
-  wallTrim: '#f7ecd4',
-  ceiling: '#fbf3dd',
-  ceilingTrim: '#e8d4ac',
-  trim: '#c89060',
-  accent: '#d65d2f',
-  wood: '#9a7648',
-  woodDark: '#563a20',
-  leather: '#3a2820',
-  plant: '#486b3a',
-  pot: '#8a5a32',
-  paper: '#fbf7ec',
-  brass: '#c89a54',
-  rugRed: '#8a3628',
+  scrubsDoc: '#2d6b9a',       // medical blue scrubs
+  patientTop: '#c8d4dc',      // soft grey patient gown
+  patientPants: '#5a6878',
+  floor: '#c8cdd4',           // clean neutral grey tile
+  floorPlank: '#bbbfc6',      // slightly darker tile variant
+  floorSeam: '#9298a0',       // tile grout lines
+  wall: '#f0f4f8',            // clean clinical off-white
+  wallLow: '#dde3ea',         // slightly cooler lower panel
+  wallTrim: '#e8edf2',        // trim — barely off-white
+  ceiling: '#f8fafc',         // crisp white ceiling
+  ceilingTrim: '#e2e8f0',
+  trim: '#1a3c5e',            // navy trim (was orange)
+  accent: '#1a3c5e',          // navy accent (was orange #d65d2f)
+  wood: '#4a3728',            // professional dark wood
+  woodDark: '#2c2018',        // very dark wood for surfaces
+  leather: '#1e2a38',         // dark navy-blue upholstery
+  plant: '#2d6a3f',
+  pot: '#607080',             // steel grey pot
+  paper: '#f8fafc',
+  brass: '#8a9aaa',           // muted steel instead of brass
+  rugRed: '#1a3c5e',          // navy rug instead of red
 };
 
 const FRONT_WALL_SEGMENTS = [
@@ -328,19 +328,15 @@ function PatientChair({ position, rotationY = 0 }: { position: [number, number, 
 function Lighting() {
   return (
     <>
-      {/* Ambient — neutral so surfaces read their true color instead of
-          everything drifting toward amber. Previously tinted warm which,
-          on top of the hemisphere + directional, made the whole room look
-          like a sepia filter. */}
-      <ambientLight intensity={0.55} color="#ffffff" />
-      {/* Soft sky / floor bounce — brighter + less saturated than before */}
-      <hemisphereLight args={['#f6f0e4', '#a89a84', 0.7]} />
-      {/* Key: "window" daylight through the left wall — still warm, just
-          a touch less orange so walls don't look stained. */}
+      {/* Bright clinical ambient — no warm tint, pure neutral white */}
+      <ambientLight intensity={0.75} color="#ffffff" />
+      {/* Sky bounce — cool daylight from above */}
+      <hemisphereLight args={['#dbeafe', '#e2e8f0', 0.6]} />
+      {/* Key: daylight from left window — neutral white, not amber */}
       <directionalLight
         position={[-10, 8, 4]}
-        intensity={1.3}
-        color="#fff0d4"
+        intensity={1.5}
+        color="#f0f8ff"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -351,14 +347,13 @@ function Lighting() {
         shadow-camera-near={0.1}
         shadow-camera-far={30}
       />
-      {/* Fill from the opposite side — cooler, much softer, no shadows */}
-      <directionalLight position={[6, 6, 6]} intensity={0.35} color="#c9d8e8" />
-      {/* Rim behind the doctor to separate the back wall from the figure */}
-      <directionalLight position={[0, 3, -8]} intensity={0.4} color="#ffb37a" />
-      {/* Patient-chair fill — warm, practical */}
-      <pointLight position={[0, 2.4, ROOM_BACK_Z + 4.2]} intensity={0.45} distance={6} color="#ffd89a" />
-      {/* Desk fill — subtle emphasis on the doctor side */}
-      <pointLight position={[0, 2.4, ROOM_BACK_Z + 1.6]} intensity={0.35} distance={5} color="#ffe4b8" />
+      {/* Fill from right — cooler, soft */}
+      <directionalLight position={[6, 6, 6]} intensity={0.4} color="#e8f4ff" />
+      {/* Rim behind doctor — subtle cool separation */}
+      <directionalLight position={[0, 3, -8]} intensity={0.25} color="#c8d8f0" />
+      {/* Overhead panel lights — clinical fluorescent white */}
+      <pointLight position={[0, 2.4, ROOM_BACK_Z + 4.2]} intensity={0.55} distance={7} color="#f0f8ff" />
+      <pointLight position={[0, 2.4, ROOM_BACK_Z + 1.6]} intensity={0.45} distance={6} color="#eef6ff" />
     </>
   );
 }
@@ -369,14 +364,14 @@ function CeilingLight({ position }: { position: [number, number, number] }) {
       {/* recessed housing */}
       <mesh position={[0, 0.03, 0]}>
         <boxGeometry args={[1.6, 0.06, 0.5]} />
-        <meshStandardMaterial color={PALETTE.woodDark} />
+        <meshStandardMaterial color="#e8edf2" />
       </mesh>
-      {/* diffuser panel */}
+      {/* diffuser panel — clinical cool white */}
       <mesh>
         <boxGeometry args={[1.5, 0.04, 0.4]} />
-        <meshStandardMaterial color="#fff6dc" emissive="#ffe6b0" emissiveIntensity={1.6} toneMapped={false} />
+        <meshStandardMaterial color="#f0f8ff" emissive="#e8f4ff" emissiveIntensity={1.4} toneMapped={false} />
       </mesh>
-      <pointLight intensity={0.35} distance={7} color="#ffe4b8" />
+      <pointLight intensity={0.4} distance={7} color="#f0f8ff" />
     </group>
   );
 }
@@ -404,14 +399,13 @@ function makeMonitorTexture(patient: MonitorPatient | null): CanvasTexture {
   ctx.fillStyle = '#FFF6E6';
   ctx.fillRect(0, 0, w, h);
 
-  // Title bar — peach accent like the cozy app's primary CTA.
-  ctx.fillStyle = '#FFB68A';
+  ctx.fillStyle = '#1a3c5e';   // navy header (was orange)
   ctx.fillRect(0, 0, w, 40);
-  ctx.fillStyle = '#3B2A1F';
-  ctx.font = 'bold 17px "Nunito", sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 17px "Inter", system-ui, sans-serif';
   ctx.fillText('medkit · Patient Record', 14, 26);
-  ctx.fillStyle = '#5FCFA0';
-  ctx.font = 'bold 12px "Nunito", sans-serif';
+  ctx.fillStyle = '#17a589';
+  ctx.font = 'bold 12px "Inter", system-ui, sans-serif';
   ctx.fillText('● ACTIVE SESSION', w - 150, 26);
 
   // Card frame with the signature plush outline.
@@ -2404,12 +2398,12 @@ function SpecialtyPoster({
       </mesh>
       <mesh position={[0, 0, 0.03]}>
         <boxGeometry args={[2.2, 0.82, 0.01]} />
-        <meshStandardMaterial color={PALETTE.accent} emissive={PALETTE.accent} emissiveIntensity={0.35} />
+        <meshStandardMaterial color="#1a3c5e" emissive="#1a3c5e" emissiveIntensity={0.3} />
       </mesh>
-      <Text position={[0, 0.15, 0.04]} fontSize={0.22} color="#fff8ec" anchorX="center" anchorY="middle" fontWeight={700}>
+      <Text position={[0, 0.15, 0.04]} fontSize={0.22} color="#ffffff" anchorX="center" anchorY="middle" fontWeight={700}>
         {title}
       </Text>
-      <Text position={[0, -0.18, 0.04]} fontSize={0.11} color="#fff8ec" anchorX="center" anchorY="middle">
+      <Text position={[0, -0.18, 0.04]} fontSize={0.11} color="#93c5fd" anchorX="center" anchorY="middle">
         {subtitle ?? 'POLYCLINIC'}
       </Text>
     </group>
@@ -2429,9 +2423,9 @@ function CorridorSign({
     <group position={position} rotation={[0, rotationY, 0]}>
       <mesh>
         <boxGeometry args={[1.4, 0.45, 0.05]} />
-        <meshStandardMaterial color={PALETTE.trim} emissive={PALETTE.trim} emissiveIntensity={0.45} />
+        <meshStandardMaterial color="#1a3c5e" emissive="#1a3c5e" emissiveIntensity={0.4} />
       </mesh>
-      <Text position={[0, 0, 0.04]} fontSize={0.16} color="#fff8ec" anchorX="center" anchorY="middle" fontWeight={700}>
+      <Text position={[0, 0, 0.04]} fontSize={0.16} color="#ffffff" anchorX="center" anchorY="middle" fontWeight={700}>
         {title}
       </Text>
     </group>
@@ -2888,9 +2882,9 @@ export function Polyclinic({
       <group position={[0, 2.5, CORRIDOR_FRONT_Z - 0.2]} rotation={[0, Math.PI, 0]}>
         <mesh>
           <boxGeometry args={[3.6, 0.6, 0.06]} />
-          <meshStandardMaterial color={PALETTE.accent} emissive={PALETTE.accent} emissiveIntensity={0.4} />
+          <meshStandardMaterial color="#1a3c5e" emissive="#1a3c5e" emissiveIntensity={0.35} />
         </mesh>
-        <Text position={[0, 0, 0.04]} fontSize={0.22} color="#fff8ec" anchorX="center" anchorY="middle" fontWeight={700}>
+        <Text position={[0, 0, 0.04]} fontSize={0.22} color="#ffffff" anchorX="center" anchorY="middle" fontWeight={700}>
           POLYCLINIC — {clinicLabel.toUpperCase()}
         </Text>
       </group>

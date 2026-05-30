@@ -163,8 +163,8 @@ export function HomeScreen() {
   const stats = computeStats(history);
 
   return (
-    <div className="screen" style={{ background: 'var(--cream)' }}>
-      <TopBar here={0} steps={['Profile']} />
+    <div className="screen" style={{ background: 'var(--bg)' }}>
+      <TopBar here={0} steps={['Home']} />
 
       <div
         style={{

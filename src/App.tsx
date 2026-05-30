@@ -4,6 +4,7 @@ import { applyIntensity, applyPalette } from './styles/palettes';
 import { SplashScreen } from './components/SplashScreen';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { HomeScreen } from './components/HomeScreen';
+import { ProfileScreen } from './components/ProfileScreen';
 import { ModeSelectScreen } from './components/ModeSelectScreen';
 import { GPRoomScreen } from './components/GPRoomScreen';
 import { CaseLibraryScreen } from './components/CaseLibraryScreen';
@@ -45,6 +46,7 @@ export default function App() {
       {screen === 'splash' && <SplashScreen />}
       {screen === 'onboarding' && <OnboardingScreen />}
       {screen === 'home' && <HomeScreen />}
+      {screen === 'profile' && <ProfileScreen />}
       {screen === 'mode' && <ModeSelectScreen />}
       {screen === 'gpRoom' && <GPRoomScreen />}
       {screen === 'library' && <CaseLibraryScreen />}

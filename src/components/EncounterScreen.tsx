@@ -22,6 +22,7 @@ import {
 import { TopBar } from './primitives';
 import { ExamineOverlay } from './ExamineOverlay';
 import { DockedVoicePanel } from './DockedVoicePanel';
+import { recordPatientSession } from './ProfileScreen';
 
 /** Adaptive FOV: keeps the horizontal FOV near 82° regardless of viewport
  *  aspect, plus a hold-Z (or scroll wheel) "lean in" zoom. */
@@ -322,6 +323,12 @@ export function EncounterScreen() {
         /* network/voice failure — proceed anyway */
       }
     }
+    // Save stats immediately when consultation ends (before async AI debrief)
+    const caseId = patient?.case?.id ?? state.selectedCaseId ?? 'unknown';
+    const clinicType = caseId.startsWith('er-') || caseId.startsWith('mi-') ||
+      caseId.startsWith('appy-') || caseId.startsWith('anaph-') || caseId.startsWith('stroke-')
+      ? 'er' : 'polyclinic';
+    recordPatientSession(caseId, clinicType);
     if (document.pointerLockElement) document.exitPointerLock();
     interactionBus.setActive(null);
     store.finishPolyclinicCase();
@@ -357,7 +364,7 @@ export function EncounterScreen() {
         <Canvas
           shadows
           camera={{ position: playerSpawn, fov: 55 }}
-          style={{ background: 'linear-gradient(#f0ebe1, #e3dac7)' }}
+          style={{ background: 'linear-gradient(#edf2f7, #dde3ea)' }}
         >
           <AdaptiveCameraFov />
           <Suspense fallback={<Loader />}>
@@ -466,7 +473,14 @@ export function EncounterScreen() {
                 }
               }
 
-              // 3. Tear down THIS patient's conversation + clear the bed.
+              // 3. Save stats immediately (before async AI debrief which may be slow)
+              const caseId = patient?.case?.id ?? state.selectedCaseId ?? 'unknown';
+              const clinicType = caseId.startsWith('er-') || caseId.startsWith('mi-') ||
+                caseId.startsWith('appy-') || caseId.startsWith('anaph-') || caseId.startsWith('stroke-')
+                ? 'er' : 'polyclinic';
+              recordPatientSession(caseId, clinicType);
+
+              // 4. Tear down THIS patient's conversation + clear the bed.
               if (document.pointerLockElement) document.exitPointerLock();
               interactionBus.setActive(null);
               store.finishPolyclinicCase();

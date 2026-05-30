@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
-import { Doodle, DoodleScatter } from './primitives';
 import { store } from '../game/store';
 
 export function SplashScreen() {
-  // Click anywhere or hit space → onboarding (first run) or home (returning).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.code === 'Enter') {
@@ -17,159 +15,153 @@ export function SplashScreen() {
 
   return (
     <div
-      className="screen bg-peach-soft"
+      className="screen"
       onClick={() => store.beginFromSplash()}
-      style={{ position: 'relative', cursor: 'pointer' }}
+      style={{
+        background: 'linear-gradient(135deg, #0f2440 0%, #1a3c5e 55%, #1e5080 100%)',
+        cursor: 'pointer',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 0,
+        position: 'relative',
+        overflow: 'hidden',
+      }}
     >
-      <DoodleScatter
-        items={[
-          { kind: 'cloud', x: 60, y: 70, size: 100, color: '#fff' },
-          { kind: 'cloud', x: 720, y: 110, size: 130, color: '#fff' },
-          { kind: 'cloud', x: 920, y: 60, size: 90, color: '#fff' },
-          { kind: 'sparkle', x: 180, y: 200, size: 32, color: '#FFD86B' },
-          { kind: 'sparkle', x: 880, y: 240, size: 28, color: '#fff' },
-          { kind: 'star', x: 90, y: 480, size: 38, color: '#FFD86B', anim: 'wobble' },
-          { kind: 'pill', x: 800, y: 500, size: 70, anim: 'wobble' },
-          { kind: 'heart', x: 130, y: 600, size: 40, color: '#F47A92' },
-        ]}
-      />
-
-      {/* Sun */}
-      <div
-        style={{ position: 'absolute', top: 38, left: '50%', transform: 'translateX(-50%)' }}
-        className="floaty"
-      >
-        <svg width="120" height="120" viewBox="0 0 120 120">
-          <g>
-            {Array.from({ length: 12 }).map((_, i) => (
-              <rect
-                key={i}
-                x="58"
-                y="6"
-                width="4"
-                height="14"
-                rx="2"
-                fill="#F5B73D"
-                stroke="var(--line)"
-                strokeWidth="2.5"
-                transform={`rotate(${i * 30} 60 60)`}
-              />
-            ))}
-          </g>
-          <circle cx="60" cy="60" r="32" fill="#FFD86B" stroke="var(--line)" strokeWidth="4" />
-          <circle cx="50" cy="58" r="2.5" fill="var(--line)" />
-          <circle cx="70" cy="58" r="2.5" fill="var(--line)" />
-          <path d="M 50 68 Q 60 76 70 68" stroke="var(--line)" strokeWidth="3" fill="none" strokeLinecap="round" />
-        </svg>
-      </div>
-
-      {/* Center stage */}
+      {/* Subtle grid overlay */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 32,
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          pointerEvents: 'none',
         }}
-      >
-        <div className="popin" style={{ animationDelay: '.05s' }}>
-          <div
-            style={{
-              fontFamily: 'Nunito',
-              fontWeight: 900,
-              fontSize: 168,
-              lineHeight: 1,
-              letterSpacing: '-0.04em',
-              color: 'var(--cream)',
-              WebkitTextStroke: '5px var(--line)',
-              paintOrder: 'stroke fill',
-              textShadow: '0 8px 0 var(--line)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 14,
-            }}
-          >
-            med
-            <span style={{ color: 'var(--peach)' }}>kit</span>
-            <span className="wobble" style={{ display: 'inline-block', marginLeft: 8, marginBottom: 30 }}>
-              <Doodle kind="cross" size={86} color="#F47A92" />
-            </span>
-          </div>
-        </div>
+      />
 
-        <div
-          className="popin"
-          style={{
-            animationDelay: '.15s',
-            fontSize: 24,
-            fontWeight: 700,
-            color: 'var(--ink)',
-            background: 'white',
-            padding: '10px 22px',
-            border: '3px solid var(--line)',
-            borderRadius: 'var(--r-pill)',
-            boxShadow: 'var(--plush-tiny)',
-          }}
-        >
-          The clinic that lets you make every mistake before they count.
-        </div>
+      {/* Decorative accent circles */}
+      <div style={{
+        position: 'absolute',
+        top: -120, right: -120,
+        width: 400, height: 400,
+        borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(45,125,210,0.2) 0%, transparent 70%)',
+        pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute',
+        bottom: -80, left: -80,
+        width: 300, height: 300,
+        borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(23,165,137,0.15) 0%, transparent 70%)',
+        pointerEvents: 'none',
+      }} />
 
-        <div className="popin breathe" style={{ animationDelay: '.3s', marginTop: 24 }}>
-          <button
-            type="button"
-            className="btn-plush primary"
-            style={{ fontSize: 22, padding: '18px 38px' }}
-            onClick={(e) => {
-              e.stopPropagation();
-              store.beginFromSplash();
-            }}
-          >
-            ▸ Tap to begin
-          </button>
-        </div>
+      {/* Medical cross icon */}
+      <div className="popin" style={{ animationDelay: '0s', marginBottom: 32 }}>
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <rect x="26" y="4" width="20" height="64" rx="8" fill="#2d7dd2" opacity="0.9" />
+          <rect x="4" y="26" width="64" height="20" rx="8" fill="#2d7dd2" opacity="0.9" />
+          <rect x="28" y="6" width="16" height="60" rx="6" fill="white" opacity="0.15" />
+          <rect x="6" y="28" width="60" height="16" rx="6" fill="white" opacity="0.15" />
+        </svg>
+      </div>
 
-        <div
-          className="popin"
-          style={{
-            animationDelay: '.45s',
-            fontSize: 13,
-            color: 'var(--ink-2)',
-            fontWeight: 700,
-            marginTop: 8,
-          }}
-        >
-          press{' '}
-          <span
-            style={{
-              background: 'white',
-              padding: '2px 10px',
-              border: '2.5px solid var(--line)',
-              borderRadius: 8,
-              boxShadow: '0 2px 0 var(--line)',
-            }}
-          >
-            space
-          </span>{' '}
-          to continue
+      {/* Main title */}
+      <div className="popin" style={{ animationDelay: '0.05s', textAlign: 'center', marginBottom: 16 }}>
+        <div style={{
+          fontFamily: "'Inter', system-ui, sans-serif",
+          fontWeight: 800,
+          fontSize: 72,
+          lineHeight: 1,
+          letterSpacing: '-0.04em',
+          color: 'white',
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: 2,
+        }}>
+          <span style={{ color: '#60a5fa' }}>med</span>
+          <span style={{ color: '#34d399' }}>kit</span>
         </div>
       </div>
 
-      {/* Foreground hill */}
-      <svg
-        style={{ position: 'absolute', bottom: -2, left: 0, width: '100%' }}
-        viewBox="0 0 1200 120"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M 0 60 Q 300 0 600 50 T 1200 50 V 120 H 0 Z"
-          fill="#A8E5C8"
-          stroke="var(--line)"
-          strokeWidth="4"
-        />
-      </svg>
+      {/* Tagline */}
+      <div className="popin" style={{ animationDelay: '0.15s', marginBottom: 48, textAlign: 'center' }}>
+        <div style={{
+          fontSize: 18,
+          fontWeight: 500,
+          color: 'rgba(255,255,255,0.7)',
+          letterSpacing: '0.01em',
+          maxWidth: 480,
+          lineHeight: 1.5,
+        }}>
+          Clinical simulation for OSCE preparation.
+          <br />
+          Practise history-taking, examination &amp; diagnosis.
+        </div>
+      </div>
+
+      {/* CTA button */}
+      <div className="popin" style={{ animationDelay: '0.25s', marginBottom: 20 }}>
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); store.beginFromSplash(); }}
+          style={{
+            background: 'linear-gradient(135deg, #2d7dd2, #1a5fa8)',
+            color: 'white',
+            border: '1px solid rgba(255,255,255,0.15)',
+            borderRadius: 10,
+            padding: '16px 40px',
+            fontSize: 17,
+            fontWeight: 700,
+            fontFamily: "'Inter', system-ui, sans-serif",
+            cursor: 'pointer',
+            boxShadow: '0 4px 24px rgba(45,125,210,0.4)',
+            letterSpacing: '0.01em',
+            transition: 'all 180ms ease',
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.background = 'linear-gradient(135deg, #3d8de2, #2469b8)';
+            e.currentTarget.style.transform = 'translateY(-1px)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.background = 'linear-gradient(135deg, #2d7dd2, #1a5fa8)';
+            e.currentTarget.style.transform = 'translateY(0)';
+          }}
+        >
+          Enter the clinic →
+        </button>
+      </div>
+
+      {/* Space hint */}
+      <div className="popin" style={{ animationDelay: '0.4s' }}>
+        <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', fontWeight: 500, letterSpacing: '0.08em' }}>
+          PRESS{' '}
+          <span style={{
+            background: 'rgba(255,255,255,0.1)',
+            border: '1px solid rgba(255,255,255,0.15)',
+            borderRadius: 5,
+            padding: '1px 8px',
+            fontFamily: 'monospace',
+          }}>SPACE</span>
+          {' '}TO CONTINUE
+        </div>
+      </div>
+
+      {/* Bottom tag */}
+      <div style={{
+        position: 'absolute',
+        bottom: 24,
+        fontSize: 11,
+        color: 'rgba(255,255,255,0.25)',
+        fontWeight: 500,
+        letterSpacing: '0.1em',
+        textTransform: 'uppercase',
+      }}>
+        Clinical Training Platform · OSCE Ready
+      </div>
     </div>
   );
 }
